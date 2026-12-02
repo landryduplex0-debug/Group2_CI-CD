@@ -317,10 +317,27 @@ Although this is a mock payment gateway, security best practices will be applied
 
 | Name | Role | Responsibilities |
 |---|---|---|
-| Member 1 | Backend Developer | API and business logic |
-| Member 2 | Database Developer | Database design and management |
-| Member 3 | DevOps Engineer | Docker and CI/CD |
-| Member 4 | Kubernetes Engineer | Kubernetes deployment |
+Member 1
+Backend Developer
+
+- Develop the payment API.
+- Implement transaction models.
+- Create payment simulation logic.
+- Write backend tests.
+  
+  Member 2
+  DevOps Engineer
+- Create the Dockerfile.
+- Configure GitHub Actions.
+- Automate tests and Docker builds.
+- Configure the container registry.
+  
+  Member 3
+  Kubernetes Engineer
+- Configure Minikube or another cluster.
+- Create Deployment and Service YAML files.
+- Configure ConfigMaps and Secrets.
+- Deploy and monitor the application.
 
 
 *Replace these placeholders with the actual team members and responsibilities.*
