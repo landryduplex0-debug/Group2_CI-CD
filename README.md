@@ -1,2 +1,2 @@
-# Group3_CI-CD
-It is a school result portal 
+# Group2_CI-CD
+It Momo payment gateway mock
