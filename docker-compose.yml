@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-momodb}
+      POSTGRES_USER: ${DB_USER:-momo}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-momo_pass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-momo} -d ${DB_NAME:-momodb}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-momodb}
+      DB_USER: ${DB_USER:-momo}
+      DB_PASSWORD: ${DB_PASSWORD:-momo_pass}
+      MOMO_API_KEY: ${MOMO_API_KEY:-dev-secret-key}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
